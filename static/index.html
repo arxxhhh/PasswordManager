@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureVault - Password Manager</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Auth Container -->
+        <div id="auth-container">
+            <!-- Login Form -->
+            <div id="login-form-container" class="card">
+                <h1>SecureVault</h1>
+                <form id="login-form">
+                    <div id="login-error" class="error-msg hidden"></div>
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" required placeholder="you@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required placeholder="••••••••">
+                    </div>
+                    <button type="submit">Log In</button>
+                    <button type="button" class="switch-btn" id="show-signup">Don't have an account? Sign Up</button>
+                </form>
+            </div>
+
+            <!-- Signup Form -->
+            <div id="signup-form-container" class="card hidden">
+                <h1>Create Account</h1>
+                <div id="signup-message" class="message-box hidden"></div>
+                <form id="signup-form">
+                    <div class="form-group">
+                        <label for="signup-fullname">Full Name</label>
+                        <input type="text" id="signup-fullname" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-email">Email</label>
+                        <input type="email" id="signup-email" required placeholder="you@example.com">
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="signup-password" required placeholder="••••••••">
+                    </div>
+                    <div id="password-requirements">
+                        <p class="req-title">Password must contain:</p>
+                        <ul class="req-list">
+                            <li id="req-length" class="invalid">At least 8 characters</li>
+                            <li id="req-upper" class="invalid">At least 1 uppercase letter</li>
+                            <li id="req-lower" class="invalid">At least 1 lowercase letter</li>
+                            <li id="req-special" class="invalid">At least 1 number and symbol</li>
+                        </ul>
+                    </div>
+                    <button type="submit">Sign Up</button>
+                    <button type="button" class="switch-btn" id="show-login">Already have an account? Log In</button>
+                </form>
+            </div>
+        </div>
+
+
+        <!-- Dashboard Container -->
+        <div id="dashboard-container" class="hidden">
+            <button id="logout-btn" class="hidden">Log Out</button>
+
+            <div class="dashboard-header">
+                <h1>SecureVault</h1>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button id="show-add-secret-btn" class="action-btn">➕ Add Secret</button>
+                <button id="show-secrets-list-btn" class="action-btn">📋 View Secrets</button>
+            </div>
+
+            <!-- Add Secret Form (Hidden by default) -->
+            <div id="add-secret-section" class="card hidden">
+                <h2>Add New Secret</h2>
+                <form id="add-secret-form">
+                    <div class="form-group">
+                        <label for="secret-title">Title (e.g. Prod DB)</label>
+                        <input type="text" id="secret-title" required placeholder="Server Name / DB">
+                    </div>
+                    <div class="form-group">
+                        <label for="secret-username">Username</label>
+                        <input type="text" id="secret-username" required placeholder="admin">
+                    </div>
+                    <div class="form-group">
+                        <label for="secret-password">Password / Secret</label>
+                        <input type="password" id="secret-password" required placeholder="Secret value">
+                    </div>
+                    <button type="submit">Save Secret</button>
+                </form>
+            </div>
+
+            <!-- Secrets List (Hidden by default) -->
+            <div id="secrets-list-section" class="hidden">
+                <div id="secrets-list">
+                    <!-- Secrets will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="/static/app.js"></script>
+</body>
+
+</html>
